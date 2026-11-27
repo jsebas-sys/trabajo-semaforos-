@@ -1,0 +1,22 @@
+# Entorno y variables secretas
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Archivos comprimidos y temporales
+*.rar
+*.zip
+*.tar.gz
+*.log
+
+# Base de datos journal temporal
+*.db-journal

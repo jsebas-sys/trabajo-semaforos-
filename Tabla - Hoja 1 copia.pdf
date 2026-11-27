@@ -1,0 +1,138 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+2 0 obj
+<< /Type /Outlines /Count 0 >>
+endobj
+3 0 obj
+<< /Type /Catalog /Pages 1 0 R /Outlines 2 0 R >>
+endobj
+4 0 obj
+<< /Creator (Google Sheets) /Title (Tabla - Hoja 1 copia) >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 1 0 R /MediaBox [0 0 842 595] /Contents 6 0 R /Resources 7 0 R >>
+endobj
+6 0 obj
+<< /Length 5028 >>
+stream
+q
+1.0 0 0 -1.0 0 595.0 cm
+1.0 0 0 1.0 42 48 cm
+1.0 1.0 1.0 rg
+0 0 755 347 re f
+0 0.41568628 0.21176471 rg
+55 18 700 22 re f
+0.85 0.85 0.85 RG
+0.75 w
+0 0 m 755 0 l S
+0 0 m 0 347 l S
+55 0 m 55 18 l S
+150 0 m 150 18 l S
+280 0 m 280 18 l S
+520 0 m 520 18 l S
+755 0 m 755 18 l S
+0 18 m 55 18 l S
+0 40 m 55 40 l S
+0 107 m 55 107 l S
+0 174 m 55 174 l S
+0 254 m 55 254 l S
+0 347 m 55 347 l S
+0 0 0 RG
+0.85 w
+55 18 m 55 347 l S
+150 18 m 150 347 l S
+280 18 m 280 347 l S
+520 18 m 520 347 l S
+755 18 m 755 347 l S
+55 18 m 755 18 l S
+55 40 m 755 40 l S
+55 107 m 755 107 l S
+55 174 m 755 174 l S
+55 254 m 755 254 l S
+55 347 m 755 347 l S
+1.0 1.0 1.0 rg
+BT /F1 10.5 Tf 1 0 0 -1 61.5 33 Tm (Componente) Tj ET
+BT /F1 10.5 Tf 1 0 0 -1 156.5 33 Tm (\277D\363nde se ejecuta?) Tj ET
+BT /F1 10.5 Tf 1 0 0 -1 286.5 33 Tm (\277Para qu\351 se usa?) Tj ET
+BT /F1 10.5 Tf 1 0 0 -1 526.5 33 Tm (\277Por qu\351 fue elegido?) Tj ET
+0 0 0 rg
+BT /F1 10 Tf 1 0 0 -1 61.5 56 Tm (ThinkSpeak) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 56 Tm (SaaS \(Nube de) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 69 Tm (ThingSpeak\)) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 56 Tm (Recibir, almacenar en canales y visualizar en tiempo) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 69 Tm (real la telemetr\355a vehicular de la intersecci\363n del Barrio) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 82 Tm (Cuba \(flujo vehicular, cantidad de veh\355culos y tiempo) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 95 Tm (de espera\) enviada cada 5 segundos por HTTP.) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 56 Tm (Porque entrega una plataforma IoT lista para usar en) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 69 Tm (la nube sin configurar servidores propios, permitiendo) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 82 Tm (recibir, graficar y consultar datos por API REST/HTTP) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 95 Tm (de forma inmediata.) Tj ET
+BT /F1 10 Tf 1 0 0 -1 61.5 123 Tm (n8n) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 123 Tm (SaaS \(n8n Cloud\)) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 123 Tm (Orquestar el flujo de trabajo del sistema inteligente:) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 136 Tm (recibe las preguntas del chat, coordina el nodo Agente) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 149 Tm (IA, administra la memoria de conversaci\363n \(Window) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 162 Tm (Buffer\) y conecta las herramientas HTTP con la API.) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 123 Tm (Por su integraci\363n visual en la nube sin administrar) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 136 Tm (infraestructura, soporte nativo para agentes) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 149 Tm (LangChain, conexi\363n directa a endpoints HTTP y) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 162 Tm (facilidad para encadenar memoria y herramientas.) Tj ET
+BT /F1 10 Tf 1 0 0 -1 61.5 190 Tm (Agente / IA) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 190 Tm (SaaS \(API LLM en n8n\)) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 190 Tm (Interpretar las consultas en lenguaje natural del) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 203 Tm (personal de movilidad, consultar en tiempo real los) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 216 Tm (datos actuales de la intersecci\363n y explicar el estado) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 229 Tm (del tr\341fico \(normal, evento o cr\355tico\) junto con el tiempo) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 242 Tm (de luz verde recomendado.) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 190 Tm (Por su alta comprensi\363n en espa\361ol, baja latencia,) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 203 Tm (capacidad de invocar herramientas \(Tool Calling\) con) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 216 Tm (temperatura baja \(0.2\) y explicar con precisi\363n las) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 229 Tm (reglas deterministas del sem\341foro sin inventar) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 242 Tm (valores.) Tj ET
+BT /F1 10 Tf 1 0 0 -1 61.5 270 Tm (Interfaz / datos) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 270 Tm (PaaS \(Google Colab:) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 283 Tm (FastAPI + SQLite + Gradio\)) Tj ET
+BT /F2 9 Tf 1 0 0 -1 156.5 296 Tm (y SaaS \(n8n Chat\)) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 270 Tm (Interfaz: permitir al usuario consultar el estado del) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 283 Tm (tr\341fico y alertas mediante un chat externo \(n8n Chat /) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 296 Tm (Gradio\). Datos: validar lecturas \(Pydantic >= 0\),) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 309 Tm (clasificar con evaluar_estado y persistir las mediciones) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 322 Tm (en la base de datos SQLite expuesta por la API) Tj ET
+BT /F2 9 Tf 1 0 0 -1 286.5 335 Tm (FastAPI.) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 270 Tm (Se eligi\363 PaaS \(Google Colab\) porque permite) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 283 Tm (ejecutar el simulador, la API REST y la base de datos) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 296 Tm (SQLite sin administrar m\341quinas virtuales ni sistema) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 309 Tm (operativo \(IaaS\), mientras que el chat SaaS ofrece) Tj ET
+BT /F2 9 Tf 1 0 0 -1 526.5 322 Tm (interacci\363n inmediata con el usuario.) Tj ET
+Q
+
+endstream
+endobj
+7 0 obj
+<< /Font << /F1 8 0 R /F2 9 0 R >> /ProcSet [/PDF /Text] >>
+endobj
+8 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+9 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000066 00000 n 
+0000000112 00000 n 
+0000000177 00000 n 
+0000000253 00000 n 
+0000000357 00000 n 
+0000005437 00000 n 
+0000005512 00000 n 
+0000005614 00000 n 
+trailer
+<< /Size 10 /Root 3 0 R /Info 4 0 R >>
+startxref
+5711
+%%EOF
