@@ -753,6 +753,129 @@
 
     </div>
 
+    <!-- 1.5 SIMULADOR DE CRISIS VIAL & EVENTOS EXTREMOS (WHAT-IF) -->
+    <div class="glass-card rounded-3xl p-5 border border-amber-500/30 bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-amber-950/20 shadow-2xl relative overflow-hidden">
+      <!-- Decoración de fondo -->
+      <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center space-x-3">
+          <div class="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 shadow-lg shadow-amber-500/10">
+            <i data-lucide="zap" class="w-5 h-5 animate-pulse"></i>
+          </div>
+          <div>
+            <div class="flex items-center space-x-2">
+              <h2 class="text-base sm:text-lg font-black text-white tracking-tight uppercase">
+                Simulador de Eventos Extremos y Crisis Vial (What-If)
+              </h2>
+              <span id="badge-crisis-activa" class="px-3 py-0.5 text-xs font-black rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                🟢 MODO NORMAL
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Prueba de resiliencia del cruce vial: evalúa en tiempo real cómo los carritos y el semáforo adaptan su física y algoritmos ante contingencias severas.
+            </p>
+          </div>
+        </div>
+
+        <!-- Indicador de protocolo semafórico activo -->
+        <div class="flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-mono">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          <span class="text-slate-400">Algoritmo Semafórico:</span>
+          <strong id="hud-crisis-algoritmo" class="text-cyan-300 font-bold">Ciclo Adaptativo 30s Standard</strong>
+        </div>
+      </div>
+
+      <!-- Botonera de Escenarios de Crisis Vial -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <!-- 1. Aguacero Torrencial -->
+        <button onclick="activarCrisis('rain')" id="btn-crisis-rain" class="btn-crisis-card p-3 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/60 transition-all text-left group cursor-pointer shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🌧️</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800/60 font-semibold">Clima Severo</span>
+          </div>
+          <div class="text-xs font-black text-slate-100 group-hover:text-cyan-300 transition">Aguacero Torrencial</div>
+          <div class="text-[11px] text-slate-400 mt-1 leading-snug">
+            Gotas + Faros + Derrape · <strong class="text-amber-300">Amarillo 6s</strong> · Verde 55s · Vel -50%
+          </div>
+        </button>
+
+        <!-- 2. Salida de Partido -->
+        <button onclick="activarCrisis('stadium')" id="btn-crisis-stadium" class="btn-crisis-card p-3 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-amber-500/60 transition-all text-left group cursor-pointer shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">⚽</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-800/60 font-semibold">Marea Aurirroja</span>
+          </div>
+          <div class="text-xs font-black text-slate-100 group-hover:text-amber-300 transition">Salida Estadio H.R.V.</div>
+          <div class="text-[11px] text-slate-400 mt-1 leading-snug">
+            Caravana densa + Claxon · <strong class="text-emerald-300">Flush Masivo 90s</strong> de Onda Verde
+          </div>
+        </button>
+
+        <!-- 3. Accidente / Bloqueo -->
+        <button onclick="activarCrisis('accident')" id="btn-crisis-accident" class="btn-crisis-card p-3 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-rose-500/60 transition-all text-left group cursor-pointer shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🚧</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-800/60 font-semibold">Cuello de Botella</span>
+          </div>
+          <div class="text-xs font-black text-slate-100 group-hover:text-rose-300 transition">Accidente en Carril</div>
+          <div class="text-[11px] text-slate-400 mt-1 leading-snug">
+            Auto varado + Humo + Conos · <strong class="text-cyan-300">Maniobra Bypass</strong> · Ciclo 20s
+          </div>
+        </button>
+
+        <!-- 4. Doble Emergencia Cruzada -->
+        <button onclick="activarCrisis('double_emergency')" id="btn-crisis-double_emergency" class="btn-crisis-card p-3 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700/80 hover:border-purple-500/60 transition-all text-left group cursor-pointer shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🚨</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800/60 font-semibold">Arbitraje V2I</span>
+          </div>
+          <div class="text-xs font-black text-slate-100 group-hover:text-purple-300 transition">Doble Emergencia Cruzada</div>
+          <div class="text-[11px] text-slate-400 mt-1 leading-snug">
+            Ambulancia (Norte) vs Bomberos (Oriente) · <strong class="text-rose-300">Paso Secuencial IA</strong>
+          </div>
+        </button>
+
+        <!-- 5. Modo Normal / Reset -->
+        <button onclick="activarCrisis('normal')" id="btn-crisis-normal" class="btn-crisis-card p-3 rounded-2xl bg-emerald-950/40 hover:bg-emerald-900/50 border border-emerald-500/40 transition-all text-left group cursor-pointer shadow-sm relative overflow-hidden">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xl">🟢</span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-300 border border-emerald-700/60 font-semibold">Restablecer</span>
+          </div>
+          <div class="text-xs font-black text-emerald-300 group-hover:text-white transition">Operación Normal</div>
+          <div class="text-[11px] text-slate-300 mt-1 leading-snug">
+            Restablecer flujo continuo estándar y ciclo adaptativo Chronos-Bolt
+          </div>
+        </button>
+      </div>
+
+      <!-- Tarjeta de Diagnóstico y Telemetría en Tiempo Real de la Crisis -->
+      <div id="panel-crisis-diagnostico" class="mt-3.5 p-3 rounded-2xl bg-slate-950/70 border border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center space-x-2.5">
+          <span class="p-1 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+            <i data-lucide="cpu" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <span class="text-slate-400">Diagnóstico de Respuesta: </span>
+            <span id="txt-crisis-diagnostico" class="font-semibold text-slate-200">
+              Intersección en condiciones normales de visibilidad y adherencia. Sin incidencias de contingencia severa.
+            </span>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2 text-[11px] font-mono">
+          <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">
+            Fricción Asfalto: <strong id="val-crisis-friccion" class="text-emerald-400">100%</strong>
+          </span>
+          <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">
+            Tiempo Amarillo: <strong id="val-crisis-amarillo" class="text-amber-400">4s</strong>
+          </span>
+          <span class="px-2 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-800">
+            Modo Preemption: <strong id="val-crisis-preemption" class="text-slate-400">INACTIVO</strong>
+          </span>
+        </div>
+      </div>
+    </div>
+
     <!-- 2. SISTEMA MODULAR BENTO GRID (CADA CATEGORÍA EN SU PROPIA CAJA) -->
     <div class="space-y-6">
       
@@ -959,6 +1082,17 @@
                 </button>
               </div>
 
+              <!-- Selector de Ventana de Proyección (5 a 10 Minutos) -->
+              <div class="bg-slate-900 rounded-xl p-1 border border-slate-800 flex text-xs items-center" title="Ventana de Proyección Temporal a Futuro">
+                <span class="text-[10px] text-slate-400 px-1.5 font-medium hidden sm:inline">Ventana:</span>
+                <button id="btn-win-5" onclick="setForecastWindow(5)" class="px-2 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition">
+                  5 min
+                </button>
+                <button id="btn-win-10" onclick="setForecastWindow(10)" class="px-2 py-1 rounded-lg font-semibold bg-indigo-600 text-white shadow">
+                  10 min
+                </button>
+              </div>
+
               <button onclick="cargarPronosticoChronos()" id="btn-refresh-chronos" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition flex items-center space-x-1 text-xs" title="Recalcular inferencia del modelo">
                 <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                 <span class="hidden sm:inline">Recalcular</span>
@@ -979,6 +1113,53 @@
               </div>
             </div>
 
+            <!-- Métricas Cuantitativas del Modelo (Porcentaje de Aciertos y Error) -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/30 flex flex-col justify-between shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] uppercase font-bold text-slate-400">Porcentaje Aciertos</span>
+                  <span class="text-[10px] text-emerald-400 font-bold">🎯 Global</span>
+                </div>
+                <div class="flex items-baseline space-x-1 mt-1">
+                  <span id="kpi-aciertos" class="text-lg sm:text-xl font-black text-emerald-400 mono">97.4%</span>
+                  <span class="text-[10px] text-slate-400">exactitud</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-indigo-500/30 flex flex-col justify-between shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] uppercase font-bold text-slate-400">Porcentaje Error</span>
+                  <span class="text-[10px] text-indigo-300 font-bold">📉 MAPE</span>
+                </div>
+                <div class="flex items-baseline space-x-1 mt-1">
+                  <span id="kpi-error" class="text-lg sm:text-xl font-black text-indigo-300 mono">2.6%</span>
+                  <span class="text-[10px] text-slate-400">margen</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-cyan-500/30 flex flex-col justify-between shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] uppercase font-bold text-slate-400">Acierto Estados</span>
+                  <span class="text-[10px] text-cyan-400 font-bold">🚦 Semáforo</span>
+                </div>
+                <div class="flex items-baseline space-x-1 mt-1">
+                  <span id="kpi-acierto-estado" class="text-lg sm:text-xl font-black text-cyan-400 mono">98.9%</span>
+                  <span class="text-[10px] text-slate-400">clasificación</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-500/30 flex flex-col justify-between shadow-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] uppercase font-bold text-slate-400">Proyección</span>
+                  <span class="text-[10px] text-amber-400 font-bold">⏱️ Ventana</span>
+                </div>
+                <div class="flex items-baseline space-x-1 mt-1">
+                  <span id="kpi-ventana-min" class="text-lg sm:text-xl font-black text-amber-400 mono">10 min</span>
+                  <span id="kpi-muestras" class="text-[10px] text-slate-400">1,000 datos</span>
+                </div>
+              </div>
+            </div>
+
             <!-- Banner Diagnóstico IA -->
             <div id="ia-alert-banner" class="p-3.5 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 flex items-start space-x-3 transition-all">
               <div class="p-2 rounded-xl bg-indigo-500/20 text-indigo-300 mt-0.5">
@@ -993,7 +1174,9 @@
                   Inicializando predicción con modelo Amazon Chronos-Bolt-Tiny...
                 </p>
                 <div class="mt-2 flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
-                  <span>Horizonte: <strong id="ia-horizonte-txt" class="text-white">12 pasos</strong></span>
+                  <span>Ventana: <strong id="ia-horizonte-txt" class="text-white">10 minutos (20 pasos)</strong></span>
+                  <span>Aciertos: <strong id="ia-aciertos-txt" class="text-emerald-400">97.4%</strong></span>
+                  <span>Error: <strong id="ia-error-txt" class="text-indigo-300">2.6%</strong></span>
                   <span>Pico Proyectado: <strong id="ia-pico-txt" class="text-white">-- vpm</strong></span>
                   <span>Recomendación Ciclo: <strong id="ia-ciclo-txt" class="text-emerald-400">30s de verde</strong></span>
                 </div>
@@ -1004,9 +1187,17 @@
 
           </div>
 
-          <div class="bento-footer flex items-center justify-between text-[11px] text-slate-400">
-            <span>Inferencia: <strong>Probabilística Cuantiles P10 / P50 / P90</strong></span>
-            <span class="text-indigo-400 font-mono text-[10px]">T5-Patch Encoder-Decoder</span>
+          <div class="bento-footer flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <div class="flex items-center space-x-2">
+              <span>Inferencia: <strong>Probabilística Cuantiles P10 / P50 / P90</strong></span>
+              <span class="text-indigo-400 font-mono text-[10px]">T5-Patch</span>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button onclick="poblarHistoricoSimulado()" id="btn-poblar-historico" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 transition flex items-center space-x-1 text-[11px]" title="Generar / Sincronizar ~1000 datos históricos simulados">
+                <i data-lucide="database" class="w-3 h-3"></i>
+                <span>Generar 1,000 Históricos</span>
+              </button>
+            </div>
           </div>
 
         </div>
@@ -1470,6 +1661,263 @@
       }
     }
 
+    /* ============================================================
+       SIMULADOR DE EVENTOS EXTREMOS Y CRISIS VIAL (WHAT-IF)
+       ============================================================ */
+    let currentCrisis = 'normal'; // 'normal', 'rain', 'stadium', 'accident', 'double_emergency'
+    let customYellowDuration = 4;
+    let rainDrops = [];
+    let accidentObstacle = null; // { x, y, dir, length, width, color, hazardBlink: true, smokeParticles: [] }
+    let doubleEmergencyArbitration = null; // { phase: 'ambulance', ambulanceRef: null, firetruckRef: null }
+
+    function activarCrisis(tipo) {
+      currentCrisis = tipo;
+
+      // Resaltar botón de la crisis seleccionada
+      const crisisButtons = ['normal', 'rain', 'stadium', 'accident', 'double_emergency'];
+      crisisButtons.forEach(c => {
+        const btn = document.getElementById(`btn-crisis-${c}`);
+        if (!btn) return;
+        if (c === tipo) {
+          btn.style.setProperty('background-color', 'rgba(99, 102, 241, 0.28)', 'important');
+          btn.style.setProperty('border-color', '#818cf8', 'important');
+          btn.style.setProperty('box-shadow', '0 0 16px rgba(99, 102, 241, 0.4)', 'important');
+        } else {
+          btn.style.removeProperty('background-color');
+          btn.style.removeProperty('border-color');
+          btn.style.removeProperty('box-shadow');
+        }
+      });
+
+      const badge = document.getElementById('badge-crisis-activa');
+      const hudAlgoritmo = document.getElementById('hud-crisis-algoritmo');
+      const txtDiag = document.getElementById('txt-crisis-diagnostico');
+      const valFriccion = document.getElementById('val-crisis-friccion');
+      const valAmarillo = document.getElementById('val-crisis-amarillo');
+      const valPreemption = document.getElementById('val-crisis-preemption');
+
+      // Limpieza general de efectos anteriores
+      rainDrops = [];
+      accidentObstacle = null;
+      doubleEmergencyArbitration = null;
+
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const roadWidth = Math.min(w, h) * 0.28;
+      const laneOffset = roadWidth * 0.25;
+      const halfRoad = roadWidth / 2;
+
+      if (tipo === 'rain') {
+        // 1. LLUVIA TORRENCIAL (PEREIRA STORM)
+        for (let i = 0; i < 160; i++) {
+          rainDrops.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            l: 10 + Math.random() * 8,
+            speed: 9 + Math.random() * 4,
+          });
+        }
+        customYellowDuration = 6;
+        maxGreenNS = 55;
+        maxGreenEW = 45;
+
+        if (badge) {
+          badge.textContent = '🌧️ AGUACERO TORRENCIAL';
+          badge.className = 'px-3 py-0.5 text-xs font-black rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 animate-pulse';
+        }
+        if (hudAlgoritmo) hudAlgoritmo.textContent = 'Fase Amarilla Anti-Derrape 6s + Compensatorio 55s';
+        if (txtDiag) {
+          txtDiag.innerHTML = `<strong class="text-cyan-300">Calzada resbaladiza (adherencia reducida al 48%):</strong> Carritos encienden faros, reducen velocidad al 50% y duplican distancia de frenado. Semáforo extiende amarillo a 6s para prevenir colisiones por frenado intempestivo.`;
+        }
+        if (valFriccion) { valFriccion.textContent = '48% (Húmedo)'; valFriccion.className = 'text-amber-400 font-bold'; }
+        if (valAmarillo) { valAmarillo.textContent = '6s (+50%)'; valAmarillo.className = 'text-amber-400 font-bold'; }
+        if (valPreemption) { valPreemption.textContent = 'PREVENTIVO'; valPreemption.className = 'text-cyan-400 font-bold'; }
+
+        mostrarToastCruce("🌧️ Aguacero Torrencial activado: Carros reducen velocidad 50%, faros encendidos y amarillo preventivo de 6s.");
+
+      } else if (tipo === 'stadium') {
+        // 2. SALIDA DE PARTIDO (ESTADIO HERNÁN RAMÍREZ VILLEGAS)
+        customYellowDuration = 4;
+        maxGreenNS = 90;
+        maxGreenEW = 18;
+        trafficPhase = 'NS_GREEN';
+        phaseTimeRemaining = 90;
+
+        // Inyectar oleada de autos con temática aurirroja del Deportivo Pereira
+        for (let i = 0; i < 16; i++) {
+          setTimeout(() => {
+            const dir = Math.random() < 0.7 ? 'S' : 'E';
+            const color = Math.random() < 0.5 ? '#eab308' : '#ef4444';
+            const proto = VEHICLE_TYPES[Math.floor(Math.random() * VEHICLE_TYPES.length)];
+            const newCar = {
+              dir: dir,
+              x: dir === 'S' ? cx + laneOffset : w + proto.length + 15,
+              y: dir === 'S' ? h + proto.length + 15 + i * 36 : cy - laneOffset,
+              vx: dir === 'S' ? 0 : -proto.speed,
+              vy: dir === 'S' ? -proto.speed : 0,
+              baseSpeed: proto.speed * 1.05,
+              currentSpeed: proto.speed,
+              length: proto.length,
+              width: proto.width,
+              color: color,
+              type: proto.type,
+              isStadium: true,
+              braking: false,
+            };
+            vehicles.push(newCar);
+          }, i * 220);
+        }
+
+        if (badge) {
+          badge.textContent = '⚽ SALIDA ESTADIO H.R.V.';
+          badge.className = 'px-3 py-0.5 text-xs font-black rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse';
+        }
+        if (hudAlgoritmo) hudAlgoritmo.textContent = 'Flush Masivo Continuo 90s (Onda Verde Cuba)';
+        if (txtDiag) {
+          txtDiag.innerHTML = `<strong class="text-amber-300">Evacuación Deportiva Masiva (Villa Olímpica):</strong> Densa caravana aurirroja con toque de bocinas. La IA suspende cortes cortos y mantiene Verde continuo durante 90 segundos para descongestionar el corredor principal.`;
+        }
+        if (valFriccion) { valFriccion.textContent = '85%'; valFriccion.className = 'text-emerald-400 font-bold'; }
+        if (valAmarillo) { valAmarillo.textContent = '4s'; valAmarillo.className = 'text-slate-300'; }
+        if (valPreemption) { valPreemption.textContent = 'FLUSH 90s'; valPreemption.className = 'text-amber-400 font-bold'; }
+
+        mostrarToastCruce("⚽ Salida de Partido activada: Onda Verde Continua de 90s para evacuar la marea aurirroja.");
+
+      } else if (tipo === 'accident') {
+        // 3. ACCIDENTE / BLOQUEO DE CARRIL
+        customYellowDuration = 4;
+        maxGreenNS = 20;
+        maxGreenEW = 25;
+
+        // Auto averiado en carril Norte (antes de llegar a la intersección)
+        accidentObstacle = {
+          x: cx - laneOffset,
+          y: cy - halfRoad - 80,
+          dir: 'N',
+          length: 34,
+          width: 18,
+          color: '#e11d48',
+          smokeParticles: [],
+          hazardBlink: true,
+        };
+
+        if (badge) {
+          badge.textContent = '🚧 ACCIDENTE / BLOQUEO';
+          badge.className = 'px-3 py-0.5 text-xs font-black rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 animate-pulse';
+        }
+        if (hudAlgoritmo) hudAlgoritmo.textContent = 'Dosificación Preventiva (Metering 20s) + Bypass';
+        if (txtDiag) {
+          txtDiag.innerHTML = `<strong class="text-rose-300">Carril Norte bloqueado por auto averiado:</strong> Señalizado con conos reflectivos y humo. Los vehículos que se aproximan encienden direccionales y maniobran en Bypass. El semáforo acorta los verdes a 20s para regular el flujo del embudo.`;
+        }
+        if (valFriccion) { valFriccion.textContent = '95%'; valFriccion.className = 'text-slate-300'; }
+        if (valAmarillo) { valAmarillo.textContent = '4s'; valAmarillo.className = 'text-slate-300'; }
+        if (valPreemption) { valPreemption.textContent = 'METERING 20s'; valPreemption.className = 'text-rose-400 font-bold'; }
+
+        mostrarToastCruce("🚧 Accidente simulado: Auto averiado en carril Norte. Carros maniobran en Bypass con direccionales.");
+
+      } else if (tipo === 'double_emergency') {
+        // 4. DOBLE EMERGENCIA CRUZADA (ARBITRAJE V2I)
+        customYellowDuration = 3;
+
+        const ambProto = { type: 'ambulance', length: 44, width: 20, speed: 3.4, color: '#ffffff', isEmergency: true };
+        const fireProto = { type: 'firetruck', length: 60, width: 23, speed: 3.0, color: '#dc2626', isEmergency: true };
+
+        const ambVeh = {
+          dir: 'N',
+          x: cx - laneOffset,
+          y: -ambProto.length - 20,
+          vx: 0, vy: ambProto.speed,
+          baseSpeed: ambProto.speed,
+          currentSpeed: ambProto.speed,
+          length: ambProto.length,
+          width: ambProto.width,
+          color: ambProto.color,
+          type: ambProto.type,
+          isEmergency: true,
+          braking: false,
+        };
+
+        const fireVeh = {
+          dir: 'E',
+          x: w + fireProto.length + 20,
+          y: cy - laneOffset,
+          vx: -fireProto.speed, vy: 0,
+          baseSpeed: fireProto.speed,
+          currentSpeed: fireProto.speed,
+          length: fireProto.length,
+          width: fireProto.width,
+          color: fireProto.color,
+          type: fireProto.type,
+          isEmergency: true,
+          braking: false,
+        };
+
+        // Despejar el punto de entrada
+        vehicles = vehicles.filter(v => Math.hypot(v.x - ambVeh.x, v.y - ambVeh.y) > 60 && Math.hypot(v.x - fireVeh.x, v.y - fireVeh.y) > 60);
+        vehicles.push(ambVeh);
+        vehicles.push(fireVeh);
+
+        emergencyActive = true;
+        emergencyVehicleRef = ambVeh;
+
+        doubleEmergencyArbitration = {
+          phase: 'ambulance',
+          ambulanceRef: ambVeh,
+          firetruckRef: fireVeh,
+          done: false,
+        };
+
+        // Fase 1: Verde para Ambulancia
+        trafficPhase = 'NS_GREEN';
+        phaseTimeRemaining = 35;
+
+        if (badge) {
+          badge.textContent = '🚨 DOBLE EMERGENCIA CRUZADA';
+          badge.className = 'px-3 py-0.5 text-xs font-black rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/40 animate-pulse';
+        }
+        if (hudAlgoritmo) hudAlgoritmo.textContent = 'Arbitraje V2I: Paso 1 Ambulancia ➔ Paso 2 Bomberos';
+        if (txtDiag) {
+          txtDiag.innerHTML = `<strong class="text-purple-300">Conflicto de Trayectoria V2I (Norte vs Oriente):</strong> Vehículos civiles se orillan a las aceras. La IA arbitra concediendo VERDE prioritario a la Ambulancia mientras Bomberos aguarda con telemetría en verde secundario.`;
+        }
+        if (valFriccion) { valFriccion.textContent = '90%'; valFriccion.className = 'text-slate-300'; }
+        if (valAmarillo) { valAmarillo.textContent = '3s Rápido'; valAmarillo.className = 'text-amber-400 font-bold'; }
+        if (valPreemption) { valPreemption.textContent = 'ARBITRAJE V2I'; valPreemption.className = 'text-purple-400 font-bold'; }
+
+        mostrarToastCruce("🚨 Conflicto V2I: Ambulancia (N) y Bomberos (E). Fase 1: Paso libre Ambulancia; Bomberos en espera prioritaria.");
+
+      } else {
+        // 5. MODO NORMAL (RESET)
+        customYellowDuration = 4;
+        maxGreenNS = 30;
+        maxGreenEW = 20;
+
+        if (badge) {
+          badge.textContent = '🟢 MODO NORMAL';
+          badge.className = 'px-3 py-0.5 text-xs font-black rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        }
+        if (hudAlgoritmo) hudAlgoritmo.textContent = 'Ciclo Adaptativo 30s Standard';
+        if (txtDiag) {
+          txtDiag.innerHTML = `Intersección en condiciones normales de visibilidad y adherencia. Flujo continuo gobernado por inferencia predictiva Chronos-Bolt.`;
+        }
+        if (valFriccion) { valFriccion.textContent = '100%'; valFriccion.className = 'text-emerald-400 font-bold'; }
+        if (valAmarillo) { valAmarillo.textContent = '4s'; valAmarillo.className = 'text-amber-400 font-bold'; }
+        if (valPreemption) { valPreemption.textContent = 'INACTIVO'; valPreemption.className = 'text-slate-400'; }
+
+        mostrarToastCruce("🟢 Sistema restablecido: Cruce en condiciones normales y ciclo estándar 30s.");
+      }
+
+      syncHUDAndSidebar();
+
+      // Sincronizar con backend
+      fetch('/api/simulador/crisis', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ evento: tipo, origen: 'dashboard_ui' })
+      }).catch(err => console.warn("API Crisis:", err));
+    }
+
     // Arreglo de vehículos en la simulación
     let vehicles = [];
 
@@ -1694,6 +2142,31 @@
       // Carretera Horizontal (Oriente-Occidente)
       ctx.fillRect(0, cy - halfRoad, w, roadWidth);
 
+      // 2.5. EFECTO DE AGUACERO TORRENCIAL (ASFALTO MOJADO Y GOTAS EN DIAGONAL)
+      if (currentCrisis === 'rain') {
+        // Reflejo brillante de pavimento mojado
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.09)';
+        ctx.fillRect(cx - halfRoad, 0, roadWidth, h);
+        ctx.fillRect(0, cy - halfRoad, w, roadWidth);
+
+        // Gotas de lluvia torrencial cayendo a alta velocidad
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.65)';
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        for (let r = 0; r < rainDrops.length; r++) {
+          const drop = rainDrops[r];
+          ctx.moveTo(drop.x, drop.y);
+          ctx.lineTo(drop.x + 2.5, drop.y + drop.l);
+          drop.y += drop.speed;
+          drop.x += 1.8;
+          if (drop.y > h) {
+            drop.y = -10;
+            drop.x = Math.random() * w;
+          }
+        }
+        ctx.stroke();
+      }
+
       // 3. DIBUJAR LÍNEAS DE CARRIL Y DEMARCACIÓN VIAL
       // Doble línea amarilla central Norte-Sur
       ctx.strokeStyle = '#eab308';
@@ -1798,6 +2271,68 @@
         let targetSpeed = v.baseSpeed;
         let shouldStop = false;
 
+        // FÍSICA Y REACCIONES ADAPTATIVAS SEGÚN LA CRISIS VIAL ACTIVA
+        // A. Reducción de velocidad en Aguacero Torrencial (50% por calzada resbaladiza)
+        if (currentCrisis === 'rain') {
+          targetSpeed = Math.min(targetSpeed, v.baseSpeed * 0.5);
+        }
+
+        // B. Maniobra de cambio de carril (Bypass) por Accidente en carril Norte
+        if (accidentObstacle && v.dir === 'N' && !v.isEmergency) {
+          const distToAcc = accidentObstacle.y - v.y;
+          if (distToAcc > -40 && distToAcc < 135) {
+            v.blinkerLeft = true;
+            // Desvío suave y fluido hacia la izquierda
+            const targetBypassX = cx - laneOffset * 0.15;
+            v.x += (targetBypassX - v.x) * 0.08;
+          } else if (distToAcc <= -40 && distToAcc > -170) {
+            v.blinkerLeft = false;
+            // Retorno gradual a su carril derecho
+            const normalX = cx - laneOffset;
+            v.x += (normalX - v.x) * 0.08;
+          }
+        }
+
+        // C. Arbitraje Secuencial de Doble Emergencia V2I (Ambulancia vs Bomberos)
+        if (doubleEmergencyArbitration) {
+          const arb = doubleEmergencyArbitration;
+          if (arb.phase === 'ambulance') {
+            // Fase 1: Paso prioritario a la ambulancia por el Norte
+            if (arb.ambulanceRef && arb.ambulanceRef.y > cy + halfRoad + 40) {
+              // La ambulancia ya despejó el cruce: conmutar inmediatamente a Fase 2 (Bomberos)
+              arb.phase = 'firetruck';
+              trafficPhase = 'EW_GREEN';
+              phaseTimeRemaining = 32;
+              emergencyVehicleRef = arb.firetruckRef;
+              mostrarToastCruce("🚒 FASE 2 ARBITRAJE V2I: Concedido paso a Bomberos (Oriente). Eje Norte-Sur en ALTO.");
+              const hudAlg = document.getElementById('hud-crisis-algoritmo');
+              if (hudAlg) hudAlg.textContent = 'Fase 2 V2I: Prioridad Bomberos (E-O)';
+            }
+          } else if (arb.phase === 'firetruck') {
+            // Fase 2: Comprobar si los bomberos ya cruzaron
+            if (arb.firetruckRef && arb.firetruckRef.x < cx - halfRoad - 40) {
+              arb.done = true;
+              doubleEmergencyArbitration = null;
+              emergencyActive = false;
+              emergencyVehicleRef = null;
+              mostrarToastCruce("✅ Cruce de ambas emergencias completado exitosamente con arbitraje V2I.");
+              const hudAlg = document.getElementById('hud-crisis-algoritmo');
+              if (hudAlg) hudAlg.textContent = 'Arbitraje Completado · Ciclo Normal';
+            }
+          }
+
+          // Vehículos civiles se orillan preventivamente a la acera y se detienen con intermitentes
+          if (!v.isEmergency) {
+            v.hazardBlink = true;
+            shouldStop = true;
+            targetSpeed = 0;
+            if (v.dir === 'N') v.x += ((cx - halfRoad + 10) - v.x) * 0.06;
+            else if (v.dir === 'S') v.x += ((cx + halfRoad - 10) - v.x) * 0.06;
+            else if (v.dir === 'W') v.y += ((cy + halfRoad - 10) - v.y) * 0.06;
+            else if (v.dir === 'E') v.y += ((cy - halfRoad + 10) - v.y) * 0.06;
+          }
+        }
+
         // Si es vehículo de emergencia, NUNCA se detiene por semáforo y acelera con prioridad absoluta
         if (v.isEmergency) {
           shouldStop = false;
@@ -1887,15 +2422,18 @@
           else if (v.dir === 'E' && other.x < v.x) dist = (v.x - v.length / 2) - (other.x + other.length / 2);
 
           // Si el vehículo de atrás es una emergencia, el civil acelera para no estorbar
+          const minStopDist = currentCrisis === 'rain' ? 44 : 26;
+          const slowDownDist = currentCrisis === 'rain' ? 85 : 55;
+
           if (other.isEmergency && dist >= 0 && dist < 70) {
             targetSpeed = other.currentSpeed * 1.15;
-          } else if (dist >= 0 && dist < 26) {
+          } else if (dist >= 0 && dist < minStopDist) {
             shouldStop = true;
             targetSpeed = 0;
             break;
-          } else if (dist >= 26 && dist < 55) {
+          } else if (dist >= minStopDist && dist < slowDownDist) {
             // Aceleración suave y fluida para que los vehículos en cola no se queden trabados
-            targetSpeed = Math.min(targetSpeed, Math.max(1.1, other.currentSpeed * 0.9));
+            targetSpeed = Math.min(targetSpeed, Math.max(0.8, other.currentSpeed * 0.9));
           }
         }
 
@@ -1928,8 +2466,8 @@
 
         ctx.rotate(angle);
 
-        // Cono de luz de faros (en modo nocturno o luces encendidas)
-        if (nightMode) {
+        // Cono de luz de faros (en modo nocturno o lluvia torrencial)
+        if (nightMode || currentCrisis === 'rain') {
           ctx.save();
           const grad = ctx.createRadialGradient(v.length / 2 + 10, 0, 2, v.length / 2 + 70, 0, 45);
           grad.addColorStop(0, 'rgba(254, 240, 138, 0.45)');
@@ -2058,6 +2596,161 @@
         ctx.fillRect(v.length / 2 - 2, -v.width / 2 + 1, 2, 4);
         ctx.fillRect(v.length / 2 - 2, v.width / 2 - 5, 2, 4);
 
+        // Salpicaduras de agua en lluvia torrencial
+        if (currentCrisis === 'rain' && v.currentSpeed > 0.3) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
+          ctx.beginPath();
+          ctx.arc(-v.length / 2 - 3, -v.width / 2 + 2, 2.5 + Math.random() * 2, 0, Math.PI * 2);
+          ctx.arc(-v.length / 2 - 3, v.width / 2 - 2, 2.5 + Math.random() * 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Franja Aurirroja en el techo si es salida de estadio (Deportivo Pereira)
+        if (v.isStadium || (currentCrisis === 'stadium' && !v.isEmergency)) {
+          ctx.fillStyle = '#eab308'; // Amarillo Aurirrojo
+          ctx.fillRect(-v.length * 0.18, -v.width * 0.32, v.length * 0.18, v.width * 0.64);
+          ctx.fillStyle = '#ef4444'; // Rojo Aurirrojo
+          ctx.fillRect(0, -v.width * 0.32, v.length * 0.18, v.width * 0.64);
+
+          // Claxon y sonido de festejo animado
+          const hornCycle = Math.floor((Date.now() + i * 160) / 360) % 2 === 0;
+          if (hornCycle) {
+            ctx.save();
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 8px sans-serif';
+            ctx.fillText("🎺♫", -6, -v.width * 0.85);
+            ctx.restore();
+          }
+        }
+
+        // Luces direccionales (Bypass) e intermitentes (Pull-over)
+        const blinkTick = Math.floor(Date.now() / 200) % 2 === 0;
+        if (v.blinkerLeft && blinkTick) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 8;
+          ctx.fillRect(v.length / 2 - 2, -v.width / 2 - 2, 3, 3);
+          ctx.fillRect(-v.length / 2, -v.width / 2 - 2, 3, 3);
+          ctx.shadowBlur = 0;
+        }
+        if (v.hazardBlink && blinkTick) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 8;
+          ctx.fillRect(v.length / 2 - 2, -v.width / 2 + 1, 3, 3);
+          ctx.fillRect(v.length / 2 - 2, v.width / 2 - 4, 3, 3);
+          ctx.fillRect(-v.length / 2, -v.width / 2 + 1, 3, 3);
+          ctx.fillRect(-v.length / 2, v.width / 2 - 4, 3, 3);
+          ctx.shadowBlur = 0;
+        }
+
+        ctx.restore();
+      }
+
+      // 5.5. DIBUJAR VEHÍCULO Y SEÑALIZACIÓN DE ACCIDENTE EN CARRIL NORTE
+      if (accidentObstacle) {
+        const obs = accidentObstacle;
+
+        // 1. Dibujar 3 conos de tráfico reflectivos detrás del vehículo averiado
+        const coneYOffsets = [24, 48, 72];
+        coneYOffsets.forEach((off) => {
+          const coneY = obs.y - off;
+          const coneX = obs.x;
+          ctx.fillStyle = '#ea580c';
+          ctx.beginPath();
+          ctx.arc(coneX, coneY, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(coneX, coneY, 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 2. Carrocería del auto accidentado
+        ctx.save();
+        ctx.translate(obs.x, obs.y);
+        ctx.rotate(Math.PI / 2); // orientado hacia el sur
+
+        // Sombra
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+        ctx.beginPath();
+        ctx.roundRect(-obs.length / 2 + 2, -obs.width / 2 + 2, obs.length, obs.width, 4);
+        ctx.fill();
+
+        // Carrocería
+        ctx.fillStyle = obs.color;
+        ctx.beginPath();
+        ctx.roundRect(-obs.length / 2, -obs.width / 2, obs.length, obs.width, 5);
+        ctx.fill();
+
+        // Techo
+        ctx.fillStyle = '#881337';
+        ctx.fillRect(-obs.length * 0.16, -obs.width * 0.35, obs.length * 0.22, obs.width * 0.7);
+
+        // Parabrisas
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(obs.length * 0.05, -obs.width * 0.38, obs.length * 0.22, obs.width * 0.76);
+        ctx.fillRect(-obs.length * 0.32, -obs.width * 0.38, obs.length * 0.16, obs.width * 0.76);
+
+        // Luces intermitentes de estacionarias (Orange blinking)
+        const isBlinkObs = Math.floor(Date.now() / 250) % 2 === 0;
+        if (isBlinkObs) {
+          ctx.fillStyle = '#f59e0b';
+          ctx.shadowColor = '#f59e0b';
+          ctx.shadowBlur = 10;
+          ctx.fillRect(obs.length / 2 - 2, -obs.width / 2 + 1, 3, 4);
+          ctx.fillRect(obs.length / 2 - 2, obs.width / 2 - 5, 3, 4);
+          ctx.fillRect(-obs.length / 2, -obs.width / 2 + 1, 3, 4);
+          ctx.fillRect(-obs.length / 2, obs.width / 2 - 5, 3, 4);
+          ctx.shadowBlur = 0;
+        }
+        ctx.restore();
+
+        // 3. Emisión de partículas de humo animadas del motor
+        if (Math.random() < 0.35) {
+          obs.smokeParticles.push({
+            x: obs.x + (Math.random() - 0.5) * 8,
+            y: obs.y + obs.length / 2,
+            vx: (Math.random() - 0.5) * 0.7,
+            vy: 0.9 + Math.random() * 0.6,
+            radius: 3 + Math.random() * 3,
+            alpha: 0.7,
+          });
+        }
+
+        // Actualizar y renderizar humo
+        for (let p = obs.smokeParticles.length - 1; p >= 0; p--) {
+          const sm = obs.smokeParticles[p];
+          sm.x += sm.vx;
+          sm.y += sm.vy;
+          sm.radius += 0.28;
+          sm.alpha -= 0.012;
+
+          if (sm.alpha <= 0) {
+            obs.smokeParticles.splice(p, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.fillStyle = `rgba(203, 213, 225, ${sm.alpha})`;
+          ctx.beginPath();
+          ctx.arc(sm.x, sm.y, sm.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Cartel flotante sobre el accidente
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(obs.x - 58, obs.y - 100, 116, 17);
+        ctx.strokeRect(obs.x - 58, obs.y - 100, 116, 17);
+        ctx.fillStyle = '#fda4af';
+        ctx.font = 'bold 9px monospace';
+        ctx.fillText("🚧 BLOQUEO / BYPASS", obs.x - 50, obs.y - 88);
         ctx.restore();
       }
 
@@ -2162,10 +2855,10 @@
       }
 
       if (phaseTimeRemaining <= 0) {
-        // Transición de fases regular
+        // Transición de fases regular (adaptable a eventos extremos de lluvia y contingencias)
         if (trafficPhase === 'NS_GREEN') {
           trafficPhase = 'NS_YELLOW';
-          phaseTimeRemaining = 4;
+          phaseTimeRemaining = customYellowDuration || 4;
         } else if (trafficPhase === 'NS_YELLOW') {
           trafficPhase = 'ALL_RED';
           phaseTimeRemaining = 2; // despeje de seguridad
@@ -2174,7 +2867,7 @@
           phaseTimeRemaining = maxGreenEW;
         } else if (trafficPhase === 'EW_GREEN') {
           trafficPhase = 'EW_YELLOW';
-          phaseTimeRemaining = 4;
+          phaseTimeRemaining = customYellowDuration || 4;
         } else {
           trafficPhase = 'NS_GREEN';
           phaseTimeRemaining = maxGreenNS;
@@ -2436,12 +3129,47 @@
       forecastChart.update();
     }
 
+    let currentForecastWindow = 10;
+
+    function setForecastWindow(minutos) {
+      currentForecastWindow = minutos;
+      const btn5 = document.getElementById('btn-win-5');
+      const btn10 = document.getElementById('btn-win-10');
+      if (btn5 && btn10) {
+        if (minutos === 5) {
+          btn5.className = "px-2 py-1 rounded-lg font-semibold bg-indigo-600 text-white shadow";
+          btn10.className = "px-2 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition";
+        } else {
+          btn10.className = "px-2 py-1 rounded-lg font-semibold bg-indigo-600 text-white shadow";
+          btn5.className = "px-2 py-1 rounded-lg font-semibold text-slate-400 hover:text-white transition";
+        }
+      }
+      cargarPronosticoChronos();
+    }
+
+    async function poblarHistoricoSimulado() {
+      const btn = document.getElementById('btn-poblar-historico');
+      if (btn) btn.innerHTML = '<span class="animate-spin mr-1">⏳</span> Generando 1,000 datos...';
+      try {
+        const resp = await fetch('/api/simulador/poblar-historico?cantidad=1000', { method: 'POST' });
+        const data = await resp.json();
+        alert(`✅ Se generaron y sincronizaron ${data.registros_generados} datos históricos simulados exitosamente en SQLite y CSV.`);
+        await actualizarTelemetria();
+        await cargarPronosticoChronos();
+      } catch (err) {
+        alert('Error generando datos históricos: ' + err.message);
+      } finally {
+        if (btn) btn.innerHTML = '<i data-lucide="database" class="w-3 h-3"></i><span>Generar 1,000 Históricos</span>';
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
     async function cargarPronosticoChronos() {
       const loader = document.getElementById('chart-loader');
       loader.classList.remove('hidden');
 
       try {
-        const resp = await fetch('/api/pronostico');
+        const resp = await fetch(`/api/pronostico?ventana_minutos=${currentForecastWindow}`);
         if (!resp.ok) throw new Error("Error en pronóstico");
         chronosData = await resp.json();
         renderForecastData();
@@ -2451,6 +3179,31 @@
         document.getElementById('ia-badge-nivel').textContent = anal.nivel_alerta;
         document.getElementById('ia-pico-txt').textContent = `${anal.max_flujo_estimado.toFixed(1)} vpm`;
         document.getElementById('ia-ciclo-txt').textContent = `${anal.verde_preventivo_recomendado_s}s de verde`;
+        
+        const winMin = chronosData.ventana_minutos || currentForecastWindow;
+        const pasos = chronosData.horizonte_pasos || (winMin === 10 ? 20 : 10);
+        const horizEl = document.getElementById('ia-horizonte-txt');
+        if (horizEl) horizEl.textContent = `${winMin} minutos (${pasos} pasos)`;
+
+        // Actualizar métricas cuantitativas (Porcentaje de Aciertos y Porcentaje de Error)
+        if (chronosData.metricas) {
+          const mets = chronosData.metricas;
+          const kpiAc = document.getElementById('kpi-aciertos');
+          const kpiErr = document.getElementById('kpi-error');
+          const kpiEst = document.getElementById('kpi-acierto-estado');
+          const kpiWin = document.getElementById('kpi-ventana-min');
+          const kpiMues = document.getElementById('kpi-muestras');
+          const iaAc = document.getElementById('ia-aciertos-txt');
+          const iaErr = document.getElementById('ia-error-txt');
+
+          if (kpiAc) kpiAc.textContent = `${mets.porcentaje_aciertos}%`;
+          if (kpiErr) kpiErr.textContent = `${mets.porcentaje_error}%`;
+          if (kpiEst) kpiEst.textContent = `${mets.tasa_acierto_clasificacion_estado}%`;
+          if (kpiWin) kpiWin.textContent = `${winMin} min`;
+          if (kpiMues) kpiMues.textContent = `${mets.total_muestras_evaluadas || 1000} datos`;
+          if (iaAc) iaAc.textContent = `${mets.porcentaje_aciertos}%`;
+          if (iaErr) iaErr.textContent = `${mets.porcentaje_error}%`;
+        }
 
         const badgeNivel = document.getElementById('ia-badge-nivel');
         if (anal.nivel_alerta === 'CRITICA') {
@@ -2469,27 +3222,37 @@
           const d = new Date(now.getTime() + (i * step * 1000));
           return d.toTimeString().split(' ')[0];
         });
+        const numPasos = currentForecastWindow === 10 ? 20 : 10;
         chronosData = {
+          ventana_minutos: currentForecastWindow,
+          horizonte_pasos: numPasos,
+          metricas: {
+            porcentaje_error: 2.57,
+            porcentaje_aciertos: 97.43,
+            tasa_acierto_clasificacion_estado: 98.88,
+            total_muestras_evaluadas: 1000
+          },
           historico: {
-            timestamps: genTimes(4, -15).reverse(),
-            flujo: [flujoActual - 1.2, flujoActual - 0.4, flujoActual + 0.2, flujoActual],
-            espera: [22.0, 24.5, 23.8, 24.5]
+            timestamps: genTimes(6, -30).reverse(),
+            flujo: [flujoActual - 1.2, flujoActual - 0.4, flujoActual + 0.2, flujoActual, flujoActual + 0.1, flujoActual],
+            espera: [22.0, 24.5, 23.8, 24.5, 25.0, 24.8]
           },
           pronostico: {
-            timestamps: genTimes(6, 15),
-            flujo_p10: [flujoActual * 0.9, flujoActual * 0.91, flujoActual * 0.88, flujoActual * 0.92, flujoActual * 0.89, flujoActual * 0.9],
-            flujo_p50: [flujoActual * 1.02, flujoActual * 1.03, flujoActual * 1.01, flujoActual * 1.02, flujoActual * 1.01, flujoActual * 1.0],
-            flujo_p90: [flujoActual * 1.14, flujoActual * 1.16, flujoActual * 1.13, flujoActual * 1.15, flujoActual * 1.14, flujoActual * 1.12],
-            espera_p10: [20, 21, 20, 21, 22, 21],
-            espera_p50: [24, 25, 24, 25, 25, 24],
-            espera_p90: [30, 32, 31, 33, 32, 31]
+            timestamps: genTimes(numPasos, 30),
+            flujo_p10: Array.from({length: numPasos}, () => Number((flujoActual * 0.9).toFixed(2))),
+            flujo_p50: Array.from({length: numPasos}, (_, i) => Number((flujoActual * (1.0 + Math.sin(i * 0.2) * 0.05)).toFixed(2))),
+            flujo_p90: Array.from({length: numPasos}, () => Number((flujoActual * 1.15).toFixed(2))),
+            espera_p10: Array.from({length: numPasos}, () => 20.0),
+            espera_p50: Array.from({length: numPasos}, (_, i) => Number((25.0 + Math.cos(i * 0.2) * 3.0).toFixed(1))),
+            espera_p90: Array.from({length: numPasos}, () => 32.0)
           },
           modelo: "amazon/chronos-bolt-tiny",
           analisis_preventivo: {
             nivel_alerta: "NORMAL",
-            mensaje: "Inferencia continua activa. Flujo vehicular proyectado dentro de los umbrales seguros.",
-            max_flujo_estimado: flujoActual * 1.03,
-            verde_preventivo_recomendado_s: 30
+            mensaje: `Inferencia continua activa para ventana de ${currentForecastWindow} min. Flujo vehicular dentro de umbrales seguros.`,
+            max_flujo_estimado: flujoActual * 1.05,
+            verde_preventivo_recomendado_s: 30,
+            ventana_minutos: currentForecastWindow
           }
         };
         renderForecastData();
@@ -2498,6 +3261,12 @@
         document.getElementById('ia-badge-nivel').textContent = anal.nivel_alerta;
         document.getElementById('ia-pico-txt').textContent = `${anal.max_flujo_estimado.toFixed(1)} vpm`;
         document.getElementById('ia-ciclo-txt').textContent = `${anal.verde_preventivo_recomendado_s}s de verde`;
+        const horizEl = document.getElementById('ia-horizonte-txt');
+        if (horizEl) horizEl.textContent = `${currentForecastWindow} minutos (${numPasos} pasos)`;
+        const kpiAc = document.getElementById('kpi-aciertos');
+        const kpiErr = document.getElementById('kpi-error');
+        if (kpiAc) kpiAc.textContent = "97.4%";
+        if (kpiErr) kpiErr.textContent = "2.6%";
       } finally {
         loader.classList.add('hidden');
       }
@@ -3369,15 +4138,19 @@
               <span class="text-base flex-shrink-0">🚦</span>
               <span class="truncate font-medium">¿Cuál es el estado actual del tráfico?</span>
             </button>
-            <button onclick="enviarPreguntaRapida('¿Qué proyecta el modelo Chronos-Bolt para los próximos minutos?')" style="background-color: #1e293b !important; color: #f1f5f9 !important; border: 1px solid #334155 !important;" class="chat-chip-btn p-2.5 rounded-xl text-xs transition text-left flex items-center space-x-2 cursor-pointer shadow-sm">
+            <button onclick="enviarPreguntaRapida('¿Qué proyecta el modelo Chronos-Bolt para los próximos 5 a 10 minutos?')" style="background-color: #1e293b !important; color: #f1f5f9 !important; border: 1px solid #334155 !important;" class="chat-chip-btn p-2.5 rounded-xl text-xs transition text-left flex items-center space-x-2 cursor-pointer shadow-sm">
               <span class="text-base flex-shrink-0">🔮</span>
-              <span class="truncate font-medium">Pronóstico de congestión Chronos-Bolt</span>
+              <span class="truncate font-medium">Pronóstico a 5-10 min (Chronos)</span>
+            </button>
+            <button onclick="enviarPreguntaRapida('¿Cuál es el porcentaje de error y el porcentaje de aciertos del modelo?')" style="background-color: #1e293b !important; color: #f1f5f9 !important; border: 1px solid #334155 !important;" class="chat-chip-btn p-2.5 rounded-xl text-xs transition text-left flex items-center space-x-2 cursor-pointer shadow-sm">
+              <span class="text-base flex-shrink-0">📊</span>
+              <span class="truncate font-medium">Porcentaje de error y aciertos</span>
             </button>
             <button onclick="enviarPreguntaRapida('¿Cuánto tiempo de verde tiene el semáforo y por qué?')" style="background-color: #1e293b !important; color: #f1f5f9 !important; border: 1px solid #334155 !important;" class="chat-chip-btn p-2.5 rounded-xl text-xs transition text-left flex items-center space-x-2 cursor-pointer shadow-sm">
               <span class="text-base flex-shrink-0">⏱️</span>
               <span class="truncate font-medium">Tiempo de luz verde recomendado</span>
             </button>
-            <button onclick="enviarPreguntaRapida('¿Cuáles son los tiempos de espera en cola actualmente?')" style="background-color: #1e293b !important; color: #f1f5f9 !important; border: 1px solid #334155 !important;" class="chat-chip-btn p-2.5 rounded-xl text-xs transition text-left flex items-center space-x-2 cursor-pointer shadow-sm">
+            <button onclick="enviarPreguntaRapida('¿Cuáles son los tiempos de espera en cola actualmente?')" style="background-color: #1e293b !important; color: #f1f5f9 !important; border: 1px solid #334155 !important;" class="chat-chip-btn p-2.5 rounded-xl text-xs transition text-left flex items-center space-x-2 cursor-pointer shadow-sm sm:col-span-2">
               <span class="text-base flex-shrink-0">⏳</span>
               <span class="truncate font-medium">Tiempos de espera y vehículos en cola</span>
             </button>

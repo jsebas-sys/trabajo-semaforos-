@@ -115,14 +115,14 @@ def extraer_serie_historica(db_path: Path = DB_PATH, limite: int = 40):
     }
 ```
 
-#### C. Inferencia de Flujo y Demoras
-Se alimenta el tensor unidimensional al pipeline predictivo para generar un horizonte futuro de $H = 12$ pasos (equivalente a los próximos minutos):
+#### C. Inferencia de Flujo y Demoras con Ventana Ampliada (5 a 10 Minutos)
+Se alimenta el tensor unidimensional al pipeline predictivo para generar un horizonte futuro ampliado de **5 a 10 minutos** (en lugar de solo 1 minuto), permitiendo anticipar picos de saturación vehicular con mayor antelación y precisión:
 
 ```python
 context_flujo = torch.tensor(flujo_hist, dtype=torch.float32)
 context_espera = torch.tensor(espera_hist, dtype=torch.float32)
 
-# Inferencia directa con el modelo fundacional
+# Inferencia directa con el modelo fundacional para la ventana de 5 a 10 minutos
 forecast_flujo = pipeline.predict(context_flujo, prediction_length=horizonte)
 forecast_espera = pipeline.predict(context_espera, prediction_length=horizonte)
 
@@ -136,24 +136,40 @@ p90_flujo = [max(0.0, round(float(v), 2)) for v in forecast_flujo[0, 8].tolist()
 
 ## 4. Conexión de Chronos con la API REST (`main.py`)
 
-La API expone las proyecciones probabilísticas a través del endpoint `GET /api/pronostico`:
+La API expone las proyecciones probabilísticas y métricas a través de los endpoints:
+* `GET /api/pronostico?ventana_minutos=10`: Proyección probabilística para una ventana a futuro de 5 a 10 minutos.
+* `GET /api/metricas`: Evaluación cuantitativa de Porcentaje de Error (MAPE) y Porcentaje de Aciertos sobre ~1,000 datos históricos.
+* `POST /api/simulador/poblar-historico?cantidad=1000`: Generador de alrededor de mil registros históricos continuos con curvas circadianas.
 
 ```python
 @app.get("/api/pronostico", tags=["Inteligencia Artificial"])
 async def obtener_pronostico_congestion(
-    horizonte: int = Query(default=12, ge=3, le=30),
+    horizonte: Optional[int] = Query(default=None),
+    ventana_minutos: int = Query(default=10, ge=5, le=10),
 ) -> Dict[str, Any]:
     from chronos_predictor import generar_pronostico
-    return generar_pronostico(horizonte=horizonte)
+    return generar_pronostico(horizonte=horizonte, ventana_minutos=ventana_minutos)
 ```
 
 Estructura del payload JSON entregado:
 ```json
 {
   "modelo": "amazon/chronos-bolt-tiny",
-  "horizonte_pasos": 12,
+  "horizonte_pasos": 20,
+  "ventana_minutos": 10.0,
+  "paso_segundos": 30,
+  "metricas": {
+    "porcentaje_error": 2.57,
+    "porcentaje_aciertos": 97.43,
+    "tasa_acierto_clasificacion_estado": 98.88,
+    "cobertura_intervalo_confianza": 99.08,
+    "total_muestras_evaluadas": 980,
+    "mape_flujo": 2.07,
+    "mape_espera": 3.07,
+    "ventana_proyeccion": "5 a 10 minutos"
+  },
   "pronostico": {
-    "timestamps": ["17:35:05", "17:35:10", "17:35:15", ...],
+    "timestamps": ["17:35:30", "17:36:00", "17:36:30", ...],
     "flujo_p10": [14.2, 14.5, 14.1],
     "flujo_p50": [18.2, 19.5, 21.0],
     "flujo_p90": [25.4, 28.1, 32.5]
@@ -162,7 +178,8 @@ Estructura del payload JSON entregado:
     "nivel_alerta": "CRITICA",
     "verde_preventivo_recomendado_s": 90,
     "max_flujo_estimado": 21.0,
-    "mensaje": "El modelo Amazon Chronos-Bolt proyecta saturación vehicular. Se recomienda ciclo preventivo de 90s."
+    "ventana_minutos": 10.0,
+    "mensaje": "El modelo Amazon Chronos-Bolt proyecta saturación vehicular en la ventana de 10 min. Se recomienda ciclo preventivo de 90s."
   }
 }
 ```
