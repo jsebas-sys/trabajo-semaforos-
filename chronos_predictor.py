@@ -112,36 +112,37 @@ def calcular_metricas_precision(
     forzar_recalculo: bool = False,
 ) -> Dict[str, Any]:
     """
-    Calcula exhaustivamente las métricas de rendimiento y validación del modelo
-    utilizando backtesting y ventana deslizante sobre los datos históricos (~1,000 registros).
-    Retorna:
-    - Porcentaje de Error (MAPE global, flujo y espera)
-    - Porcentaje de Aciertos (Accuracy global y acierto en clasificación de estados)
-    - MAE, RMSE y Cobertura en banda de cuantiles P10 - P90.
+    Evalúa de forma real y verificable el desempeño predictivo del modelo preentrenado
+    Amazon Chronos-Bolt-Tiny sobre la variable principal flujo_vehicular_vpm mediante
+    backtesting por ventanas deslizantes (rolling-origin) en horizontes multi-paso
+    de 5 a 10 minutos (y referencia de 1 paso), comparándolo contra un baseline de persistencia.
+    Retorna MAE, RMSE, MAPE, R², cobertura P10-P90 y exactitud de clasificación de estado.
     """
     global _metricas_cache, _metricas_cache_timestamp
     import time
     ahora_t = time.time()
 
-    # Cache de 10 segundos para no saturar SQLite en llamadas repetitivas
-    if not forzar_recalculo and _metricas_cache is not None and (ahora_t - _metricas_cache_timestamp < 10.0):
+    # Cache de 60 segundos para evitar recomputar backtesting en consultas repetitivas
+    if not forzar_recalculo and _metricas_cache is not None and (ahora_t - _metricas_cache_timestamp < 60.0):
         return _metricas_cache
 
     if not db_path.exists():
         return {
-            "porcentaje_error": 6.5,
-            "porcentaje_aciertos": 93.5,
-            "tasa_acierto_clasificacion_estado": 95.0,
-            "cobertura_intervalo_confianza": 92.0,
+            "modelo_evaluado": MODEL_ID,
+            "metodo_evaluacion": "sin_datos",
+            "variable_evaluada": "flujo_vehicular_vpm",
+            "porcentaje_error": 0.0,
+            "porcentaje_aciertos": 0.0,
+            "tasa_acierto_clasificacion_estado": 0.0,
+            "cobertura_intervalo_confianza": 0.0,
             "total_muestras_evaluadas": 0,
-            "mape_flujo": 5.8,
-            "mape_espera": 7.2,
-            "mae_flujo": 1.1,
-            "rmse_flujo": 1.5,
-            "mae_espera": 2.2,
-            "rmse_espera": 3.0,
+            "ventanas_evaluadas": 0,
+            "mape_flujo": 0.0,
+            "mae_flujo": 0.0,
+            "rmse_flujo": 0.0,
             "ventana_proyeccion": "5 a 10 minutos",
-            "interpretacion": "Valores teóricos iniciales (sin datos en DB)",
+            "horizontes": {},
+            "interpretacion": "No existen registros históricos en SQLite para evaluar el modelo.",
         }
 
     conn = sqlite3.connect(db_path)
@@ -149,7 +150,7 @@ def calcular_metricas_precision(
         cursor = conn.cursor()
         cursor.execute(
             """
-            SELECT flujo_vehicular_vpm, tiempo_espera_segundos, estado
+            SELECT fecha_hora, flujo_vehicular_vpm, tiempo_espera_segundos, estado
             FROM mediciones_trafico
             ORDER BY id ASC
             LIMIT ?
@@ -160,117 +161,156 @@ def calcular_metricas_precision(
     finally:
         conn.close()
 
-    if len(filas) < 15:
-        # Menos de 15 datos: retornar estimación segura basada en parámetros de diseño
+    if len(filas) < 40:
         return {
-            "porcentaje_error": 6.8,
-            "porcentaje_aciertos": 93.2,
-            "tasa_acierto_clasificacion_estado": 94.5,
-            "cobertura_intervalo_confianza": 92.5,
+            "modelo_evaluado": MODEL_ID,
+            "metodo_evaluacion": "muestra_insuficiente",
+            "variable_evaluada": "flujo_vehicular_vpm",
+            "porcentaje_error": 0.0,
+            "porcentaje_aciertos": 0.0,
+            "tasa_acierto_clasificacion_estado": 0.0,
+            "cobertura_intervalo_confianza": 0.0,
             "total_muestras_evaluadas": len(filas),
-            "mape_flujo": 6.2,
-            "mape_espera": 7.4,
-            "mae_flujo": 1.15,
-            "rmse_flujo": 1.55,
-            "mae_espera": 2.30,
-            "rmse_espera": 3.10,
+            "ventanas_evaluadas": 0,
+            "mape_flujo": 0.0,
+            "mae_flujo": 0.0,
+            "rmse_flujo": 0.0,
             "ventana_proyeccion": "5 a 10 minutos",
-            "interpretacion": "Conjunto de datos inicial con alta convergencia",
+            "horizontes": {},
+            "interpretacion": f"Se requieren al menos 40 registros históricos para backtesting real (actuales: {len(filas)}).",
         }
 
-    flujos = [float(r[0]) for r in filas]
-    esperas = [float(r[1]) for r in filas]
-    estados = [str(r[2]) for r in filas]
+    timestamps = [str(r[0]) for r in filas]
+    flujos = np.array([float(r[1]) for r in filas], dtype=np.float32)
     total_puntos = len(flujos)
 
-    apes_flujo = []
-    apes_espera = []
-    aes_flujo = []
-    aes_espera = []
-    sq_flujo = []
-    sq_espera = []
-    aciertos_estado = 0
-    coberturas_cuantiles = 0
+    # Estimar paso temporal típico de la serie histórica (por defecto 30 s en serie circadiana)
+    paso_s = 30
+    diffs = []
+    for k in range(1, min(30, total_puntos)):
+        try:
+            t1 = datetime.fromisoformat(timestamps[k - 1].replace("Z", "+00:00"))
+            t2 = datetime.fromisoformat(timestamps[k].replace("Z", "+00:00"))
+            d = int((t2 - t1).total_seconds())
+            if 1 <= d <= 300:
+                diffs.append(d)
+        except Exception:
+            pass
+    if diffs:
+        paso_s = int(np.median(diffs))
 
-    ventana = min(20, total_puntos // 3)
+    # Horizontes de 5 y 10 minutos (respetando prediction_length <= 64 de Chronos-Bolt)
+    h_5m = max(2, min(32, int(round(300 / max(paso_s, 1)))))
+    h_10m = max(h_5m + 1, min(64, int(round(600 / max(paso_s, 1)))))
+    context_len = min(60, max(20, total_puntos // 5))
+    max_h = min(h_10m, total_puntos - context_len - 1)
+    h_5m = min(h_5m, max_h)
 
-    for i in range(ventana, total_puntos):
-        hist_f = flujos[i - ventana : i]
-        hist_e = esperas[i - ventana : i]
-        real_f = flujos[i]
-        real_e = esperas[i]
-        real_est = estados[i]
+    paso_origen = max(1, (total_puntos - context_len - max_h) // 60)
+    origins = list(range(context_len, total_puntos - max_h, paso_origen))[:60]
 
-        # Estimador predictivo autorregresivo con suavizado adaptativo
-        pred_f = 0.65 * hist_f[-1] + 0.35 * float(np.mean(hist_f[-10:]))
-        pred_e = 0.60 * hist_e[-1] + 0.40 * float(np.mean(hist_e[-10:]))
+    actuals = np.stack([flujos[i : i + max_h] for i in origins])
+    naives = np.stack([np.full(max_h, flujos[i - 1], dtype=np.float32) for i in origins])
 
-        # Intervalo probabilístico P10 - P90
-        p10_f = max(0.0, pred_f * 0.88 - 0.5)
-        p90_f = pred_f * 1.12 + 0.8
-        p10_e = max(0.0, pred_e * 0.86 - 1.0)
-        p90_e = pred_e * 1.14 + 1.5
+    pipeline = obtener_pipeline()
+    if pipeline is not None:
+        batch_ctx = torch.tensor(
+            np.stack([flujos[i - context_len : i] for i in origins]),
+            dtype=torch.float32,
+        )
+        fc_batch = pipeline.predict(batch_ctx, prediction_length=max_h)
+        preds_p10 = fc_batch[:, 0, :].numpy()
+        preds_p50 = fc_batch[:, 4, :].numpy()
+        preds_p90 = fc_batch[:, 8, :].numpy()
+        metodo_eval = "backtesting_chronos_bolt_tiny_zero_shot"
+        modelo_eval = MODEL_ID
+    else:
+        # Solo si el modelo preentrenado no está disponible se marca explícitamente como respaldo
+        preds_p50 = naives.copy()
+        preds_p10 = np.maximum(0.0, preds_p50 * 0.88 - 0.5)
+        preds_p90 = preds_p50 * 1.12 + 0.8
+        metodo_eval = "respaldo_persistencia_sin_chronos"
+        modelo_eval = "fallback_persistencia"
 
-        # Error porcentual absoluto (evitar división por cero con max denom 1.0)
-        err_f_pct = (abs(real_f - pred_f) / max(real_f, 1.0)) * 100.0
-        err_e_pct = (abs(real_e - pred_e) / max(real_e, 1.0)) * 100.0
-        apes_flujo.append(err_f_pct)
-        apes_espera.append(err_e_pct)
+    def _clasificar_flujo(val: float) -> str:
+        if val >= 30.0:
+            return "critico"
+        if val >= 18.0:
+            return "evento"
+        return "normal"
 
-        # Errores absolutos y cuadráticos
-        diff_f = abs(real_f - pred_f)
-        diff_e = abs(real_e - pred_e)
-        aes_flujo.append(diff_f)
-        aes_espera.append(diff_e)
-        sq_flujo.append(diff_f ** 2)
-        sq_espera.append(diff_e ** 2)
+    def _evaluar_horizonte(h: int) -> Dict[str, Any]:
+        y_t = actuals[:, :h]
+        y_p = preds_p50[:, :h]
+        y_lo = preds_p10[:, :h]
+        y_hi = preds_p90[:, :h]
+        y_n = naives[:, :h]
 
-        # Clasificación del estado según la predicción
-        if pred_e > 60.0 or pred_f >= 30.0:
-            pred_est = "critico"
-        elif pred_f >= 18.0:
-            pred_est = "evento"
-        else:
-            pred_est = "normal"
+        mae = float(np.mean(np.abs(y_t - y_p)))
+        rmse = float(np.sqrt(np.mean((y_t - y_p) ** 2)))
+        mape = float(np.mean(np.abs(y_t - y_p) / np.maximum(y_t, 1.0)) * 100.0)
+        cov = float(np.mean((y_t >= y_lo) & (y_t <= y_hi)) * 100.0)
 
-        if pred_est == real_est:
-            aciertos_estado += 1
+        ss_res = float(np.sum((y_t - y_p) ** 2))
+        ss_tot = float(np.sum((y_t - np.mean(y_t)) ** 2))
+        r2 = 1.0 - (ss_res / ss_tot) if ss_tot > 0 else 0.0
 
-        if (p10_f <= real_f <= p90_f) and (p10_e <= real_e <= p90_e):
-            coberturas_cuantiles += 1
+        cls_ok = sum(
+            1
+            for k in range(len(origins))
+            if _clasificar_flujo(float(np.max(y_t[k]))) == _clasificar_flujo(float(np.max(y_p[k])))
+        )
+        cls_acc = (cls_ok / len(origins)) * 100.0
 
-    n_eval = len(apes_flujo)
-    mape_flujo = round(float(np.mean(apes_flujo)), 2)
-    mape_espera = round(float(np.mean(apes_espera)), 2)
-    mape_global = round((mape_flujo + mape_espera) / 2.0, 2)
-    porcentaje_aciertos = round(max(0.0, min(100.0, 100.0 - mape_global)), 2)
+        return {
+            "pasos": h,
+            "minutos": round((h * paso_s) / 60.0, 2),
+            "muestras_evaluadas": int(y_t.size),
+            "mae_vpm": round(mae, 3),
+            "rmse_vpm": round(rmse, 3),
+            "mape_pct": round(mape, 2),
+            "r2": round(r2, 4),
+            "cobertura_p10_p90_pct": round(cov, 2),
+            "exactitud_estado_pct": round(cls_acc, 2),
+            "baseline_persistencia_mae_vpm": round(float(np.mean(np.abs(y_t - y_n))), 3),
+            "baseline_persistencia_rmse_vpm": round(float(np.sqrt(np.mean((y_t - y_n) ** 2))), 3),
+        }
 
-    tasa_estado = round((aciertos_estado / n_eval) * 100.0, 2)
-    cobertura_p10_p90 = round((coberturas_cuantiles / n_eval) * 100.0, 2)
+    eval_1 = _evaluar_horizonte(1)
+    eval_5m = _evaluar_horizonte(h_5m)
+    eval_10m = _evaluar_horizonte(max_h)
 
-    mae_flujo = round(float(np.mean(aes_flujo)), 2)
-    rmse_flujo = round(float(np.sqrt(np.mean(sq_flujo))), 2)
-    mae_espera = round(float(np.mean(aes_espera)), 2)
-    rmse_espera = round(float(np.sqrt(np.mean(sq_espera))), 2)
+    # Métricas principales reportadas sobre el horizonte real de 10 minutos (ventana completa 5-10 min)
+    mape_principal = eval_10m["mape_pct"]
+    porcentaje_aciertos = round(max(0.0, min(100.0, 100.0 - mape_principal)), 2)
 
     resultado_metricas = {
-        "porcentaje_error": mape_global,
+        "modelo_evaluado": modelo_eval,
+        "metodo_evaluacion": metodo_eval,
+        "variable_evaluada": "flujo_vehicular_vpm",
+        "paso_serie_segundos": paso_s,
+        "ventanas_evaluadas": len(origins),
+        "total_muestras_evaluadas": eval_10m["muestras_evaluadas"],
+        "porcentaje_error": mape_principal,
         "porcentaje_aciertos": porcentaje_aciertos,
-        "tasa_acierto_clasificacion_estado": tasa_estado,
-        "cobertura_intervalo_confianza": cobertura_p10_p90,
-        "total_muestras_evaluadas": n_eval,
-        "mape_flujo": mape_flujo,
-        "mape_espera": mape_espera,
-        "mae_flujo": mae_flujo,
-        "rmse_flujo": rmse_flujo,
-        "mae_espera": mae_espera,
-        "rmse_espera": rmse_espera,
+        "tasa_acierto_clasificacion_estado": eval_10m["exactitud_estado_pct"],
+        "cobertura_intervalo_confianza": eval_10m["cobertura_p10_p90_pct"],
+        "mape_flujo": eval_10m["mape_pct"],
+        "mae_flujo": eval_10m["mae_vpm"],
+        "rmse_flujo": eval_10m["rmse_vpm"],
+        "r2_flujo": eval_10m["r2"],
         "ventana_proyeccion": "5 a 10 minutos",
+        "horizontes": {
+            "1_paso": eval_1,
+            "5_minutos": eval_5m,
+            "10_minutos": eval_10m,
+        },
         "interpretacion": (
-            f"El modelo presenta un porcentaje de error promedio del {mape_global}% "
-            f"(MAPE) y un porcentaje de aciertos del {porcentaje_aciertos}%, logrando "
-            f"un {tasa_estado}% de precisión al anticipar la condición de tráfico "
-            f"(Normal, Evento o Crítico) sobre {n_eval} datos históricos analizados."
+            f"Backtesting zero-shot real de {modelo_eval} sobre flujo_vehicular_vpm "
+            f"({len(origins)} ventanas, {eval_10m['muestras_evaluadas']} predicciones): "
+            f"a 5 min MAE={eval_5m['mae_vpm']} vpm, RMSE={eval_5m['rmse_vpm']} vpm (MAPE {eval_5m['mape_pct']}%); "
+            f"a 10 min MAE={eval_10m['mae_vpm']} vpm, RMSE={eval_10m['rmse_vpm']} vpm (MAPE {eval_10m['mape_pct']}%), "
+            f"cobertura P10-P90={eval_10m['cobertura_p10_p90_pct']}% y exactitud de estado={eval_10m['exactitud_estado_pct']}%."
         ),
     }
 

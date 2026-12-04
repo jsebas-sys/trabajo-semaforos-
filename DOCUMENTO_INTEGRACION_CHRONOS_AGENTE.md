@@ -216,7 +216,7 @@ REGLAS DE DECISIÓN CON CHRONOS-BOLT:
 Cuando Chronos-Bolt o la telemetría en vivo detectan la transición a estado **CRÍTICO**:
 1. **Regulación Local:** La API actualiza el ciclo semafórico de la Av. Central a **90 segundos de verde**.
 2. **Disparo en n8n:** El nodo **`¿Detecta Estado Crítico?`** (`n8n-nodes-base.if`) filtra la salida del agente.
-3. **Mensajería Instantánea:** El nodo **Telegram** (`@SemaforosTraficoAlertas_bot`) despacha en menos de 1 segundo la ficha técnica al celular del supervisor con ID `6994079983`.
+3. **Mensajería Instantánea:** El nodo **Telegram** (`@SemaforosTraficoAlertas_bot`) despacha en menos de 1 segundo la ficha técnica al celular del supervisor configurado mediante la variable de entorno `TELEGRAM_CHAT_ID` (sin exponer credenciales en código).
 
 ### 6.2 Reporte Periódico Continuo de Estado Vial (Cada 10 Minutos)
 Para garantizar supervisión ininterrumpida sin saturar el canal:

@@ -18,9 +18,30 @@ from typing import Any, Callable, Dict, Optional
 logger = logging.getLogger("telegram_notifier")
 logger.setLevel(logging.INFO)
 
-# Configuración por defecto desde variables de entorno o archivo .env
-DEFAULT_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "9237363317:AAGiI-YZ4syUoqiAxszAZ8WjoP6uJLr8sP4").strip()
-DEFAULT_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "6994079983").strip()
+def _cargar_env_local() -> None:
+    """Carga variables desde el archivo .env del proyecto sin sobrescribir variables del entorno."""
+    env_path = Path(__file__).resolve().parent / ".env"
+    if not env_path.exists():
+        return
+    try:
+        for linea in env_path.read_text(encoding="utf-8").splitlines():
+            linea = linea.strip()
+            if not linea or linea.startswith("#") or "=" not in linea:
+                continue
+            clave, valor = linea.split("=", 1)
+            clave = clave.strip()
+            valor = valor.strip().strip('"').strip("'")
+            if clave and clave not in os.environ:
+                os.environ[clave] = valor
+    except Exception as exc:
+        logger.warning(f"No se pudo leer el archivo .env local: {exc}")
+
+
+_cargar_env_local()
+
+# Configuración leída exclusivamente desde variables de entorno / archivo .env (sin secretos embebidos)
+DEFAULT_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+DEFAULT_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 
 def enviar_mensaje_telegram(
